@@ -1,0 +1,105 @@
+If you have successfully installed the MySensors binding you're ready to configure your things, items and sitemaps.
+
+## Handling of node ids
+
+MySensors uses ids to distinguish between nodes. If you're using sketches from the MySensors page the newly created sensors will ask the controller for an id. This binding hands out random ids that are, according to the binding, not yet occupied. The sensor stores the id that was given by the controller and wont ask again. Another approach is to hardcode an id in the sketch of the sensor.
+
+If you have hardcoded the id in the sketch you just have to assign the id to a thing in OH2. If the id is handed out by the OH2 binding you have to watch the debug output of OH2 to get the id and assign it.
+
+## Configuring the gateway
+
+The binding currently supports the MySensors SerialGateway and the EthernetGateway. You are free to choose, which gateway to use. The first step to configure the binding is to activate the gateway/bridge. 
+
+You're able to configure the gateway via the PaperUI (Configuration->Things) or with an entry in a things file.
+
+Things file under "conf/things/demo.things".
+
+SerialGateway:
+
+```
+  mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200 ] {
+    /** define things connected to that bridge here */
+  }
+```
+
+The serial gateway from MySensors works with a baud rate of 115.200. If you're using a different baud rate you need to add an additional parameter "baudRate":
+
+```
+  mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200, baudRate=115200 ] {
+    /** define things connected to that bridge here */
+  }
+```
+
+  
+EthernetGateway:
+
+```
+  mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200 ] {
+     /** define things connected to that bridge here */
+  }
+```
+
+## Configuring things
+
+Assuming you have configured a bridge, the next step is to configure things. We use the place holder in the bridge configuration and fill it with content:
+
+conf/things/demo.things:
+
+```
+  Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200 ] {
+	humidity 		hum01 	[ nodeId="172", childId="0" ]
+	temperature		temp01 	[ nodeId="172", childId="1" ]
+  }
+```
+  
+Now, we've added an humidity sensor with a nodeId of 172 and childId of 0 according to your Arduino sketch, and a temperature sensor with (172,1).
+
+## Configuring items
+
+Now we need the corresponding items:
+
+conf/items/demo.items:
+
+```  
+  Number hum01 	{ channel="mysensors:humidity:gateway:hum01:hum" }
+  Number temp01	{ channel="mysensors:temperature:gateway:temp01:temp" }
+  
+```
+
+In the channel configuration:
+
+```
+  mysensors: name of the binding
+  humidity: thing type
+  gateway: the bridge
+  hum01: thing connected to the bridge
+  hum: channel (there is at least one channel per thing
+```
+
+## Configuring a sitemap
+  
+Last but not least we create or modify our sitemap:
+
+conf/sitemaps/demo.sitemap:
+
+```
+  sitemap demo label="Main Menu" { 
+	Frame { 
+		Text item=hum01
+		Text item=temp01 
+	} 
+	
+  }
+```
+
+## Enable ACK request for things
+
+**DON'T DO THIS! It is not working as it should**
+
+If you would like to receive an ACK for a command sent to an actuator add the requestAck option:
+
+```
+Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/6", sendDelay=200 ] {
+    light           light01     [ nodeId="172", childId="2", requestAck=true ]
+  }
+```
