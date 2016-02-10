@@ -15,3 +15,4 @@
 If the MySensors binding is listed you're ready to go!
 
 Continue with the configuration!
+<https://github.com/tobof/openhab2-addons/wiki/Configuration>
