@@ -73,8 +73,10 @@ In the channel configuration:
   humidity: thing type
   gateway: the bridge
   hum01: thing connected to the bridge
-  hum: channel (there is at least one channel per thing
+  hum: channel (there is at least one channel per thing)
 ```
+
+If you want to know which things are supported and which channels they could listen to, have a look at: <https://github.com/tobof/openhab2-addons/blob/MySensors/addons/binding/org.openhab.binding.mysensors/ESH-INF/thing/thing-types.xml>
 
 ## Configuring a sitemap
   
