@@ -8,7 +8,7 @@
 * In the console enter _feature:install openhab-transport-serial_
 * In the console enter _logout_ to stop OH2
 * Fire up OH2 again with _start.sh_ or _start.bat_
-* Optional: Enter _log:set DEBUG org.openhab.binding.mysensors_ and log:tail to receive debug messages
+* Optional: Enter _log:set DEBUG org.openhab.binding.mysensors_ and _log:tail_ to receive debug messages
 * Visit the PaperUI to check for a correct initialization of the MySensors binding: <http://localhost:8080/ui/index.html#/configuration/bindings>
 * Optional: Visit <http://localhost:8080> to get an overview of the installed interfaces/uis
 
