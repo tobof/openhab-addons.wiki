@@ -1,3 +1,5 @@
-# MySensors Binding for OpenHAB 2.X
+# MySensors Binding for OpenHAB 2.x
 
+1. Installation <https://github.com/tobof/openhab2-addons/wiki/Installation>
+2. Configuration <https://github.com/tobof/openhab2-addons/wiki/Configuration>
 
