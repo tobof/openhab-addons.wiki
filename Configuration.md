@@ -96,7 +96,7 @@ conf/sitemaps/demo.sitemap:
 
 ## Enable ACK request for things
 
-**DON'T DO THIS! It is not working as it should**
+Only tested with light/status yet!
 
 If you would like to receive an ACK for a command sent to an actuator add the requestAck option:
 
@@ -105,3 +105,5 @@ Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/6", sendDelay=200 ] {
     light           light01     [ nodeId="172", childId="2", requestAck=true ]
   }
 ```
+
+If a message is NOT acknoledged by a node the binding retries to send the message five times. If no ACK is received after that the binding will try to revert the item to its old state. This only works, if a state is known (not NULL, for example at startup).
