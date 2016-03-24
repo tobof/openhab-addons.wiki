@@ -49,6 +49,8 @@ conf/things/demo.things:
   Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200 ] {
 	humidity 		hum01 	[ nodeId="172", childId="0" ]
 	temperature		temp01 	[ nodeId="172", childId="1" ]
+        light			light01 [ nodeId="105", childId="0", requestAck=true ]
+        light			light02 [ nodeId="105", childId="1", requestAck=true ]
   }
 ```
   
@@ -61,8 +63,10 @@ Now we need the corresponding items:
 conf/items/demo.items:
 
 ```  
-  Number hum01 	{ channel="mysensors:humidity:gateway:hum01:hum" }
-  Number temp01	{ channel="mysensors:temperature:gateway:temp01:temp" }
+  Number hum01 	  "Humidity" { channel="mysensors:humidity:gateway:hum01:hum" }
+  Number temp01	  "Temperature" { channel="mysensors:temperature:gateway:temp01:temp" }
+  Switch light01  "Light01" { channel="mysensors:light:gateway:light01:status" }
+  Switch light02  "Light02" { channel="mysensors:light:gateway:light02:status" }
   
 ```
 
@@ -89,6 +93,8 @@ conf/sitemaps/demo.sitemap:
 	Frame { 
 		Text item=hum01
 		Text item=temp01 
+                Switch item=light01
+                Switch item=light02
 	} 
 	
   }
