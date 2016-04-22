@@ -39,6 +39,40 @@ EthernetGateway:
   }
 ```
 
+### Skip startup check
+
+In some cases you need to skip the startup check for I_VERSION. The binding asks the gateway for its version and if no answer is given the connection to the thing will fail.
+
+A reason could be if you see a message like this:
+
+```
+[WARN ] [ome.core.thing.internal.ThingManager] - Initializing handler for thing 'mysensors:bridge-ser:MySGWKeller' takes more than 5000ms.
+```
+
+In this case the hardware OH2 is running on takes a bit too long to startup (due to the lack of CPU power).
+
+To skip the startup check add an option **skipStartupCheck=true** to the gateway/thing:
+```
+mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200, skipStartupCheck=true ] {
+     /** define things connected to that bridge here */
+  }
+```
+
+The default is **skipStartupCheck=false**!
+
+
+### Use Imperial instead of Metric
+
+Some sensors, like temperature sensors, ask the controller on startup if values should be reported in metric or imperial. If you would like to receive imperial values you may add the option **imperial=true** in the corresponding gateway definition:
+
+```
+mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200, imperial=true ] {
+     /** define things connected to that bridge here */
+  }
+```
+
+Default is **imperial=false**!
+
 ## Configuring things
 
 Assuming you have configured a bridge, the next step is to configure things. We use the place holder in the bridge configuration and fill it with content:
