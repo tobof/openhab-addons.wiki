@@ -18,7 +18,7 @@ cover kitchenShutter02 [ nodeId="0", childId="0" ]
 power corridorLight01watt [ nodeId="0", childId="7" ]
 ```
 
-Definition in **.itmes**:
+Definition in **.items**:
 ```
 // SensebenderMicro
 Number bathTemp01 "Temp. Bad [%.1f °C]" <temperature> (gTemp,gHumAndTemp,gBath)	{ channel="mysensors:temperature:MySGW:bathTemp01:temp" }
