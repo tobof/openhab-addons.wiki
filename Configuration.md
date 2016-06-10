@@ -17,7 +17,7 @@ Things file under "conf/things/demo.things".
 SerialGateway:
 
 ```
-  mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200 ] {
+Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200 ] {
     /** define things connected to that bridge here */
   }
 ```
@@ -25,7 +25,7 @@ SerialGateway:
 The serial gateway from MySensors works with a baud rate of 115.200. If you're using a different baud rate you need to add an additional parameter "baudRate":
 
 ```
-  mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200, baudRate=115200 ] {
+Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200, baudRate=115200 ] {
     /** define things connected to that bridge here */
   }
 ```
@@ -34,7 +34,7 @@ The serial gateway from MySensors works with a baud rate of 115.200. If you're u
 EthernetGateway:
 
 ```
-  mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200 ] {
+Bridge mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200 ] {
      /** define things connected to that bridge here */
   }
 ```
@@ -53,7 +53,7 @@ In this case the hardware OH2 is running on takes a bit too long to startup (due
 
 To skip the startup check add an option **skipStartupCheck=true** to the gateway/thing:
 ```
-mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200, skipStartupCheck=true ] {
+Bridge mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200, skipStartupCheck=true ] {
      /** define things connected to that bridge here */
   }
 ```
@@ -66,7 +66,7 @@ The default is **skipStartupCheck=false**!
 Some sensors, like temperature sensors, ask the controller on startup if values should be reported in metric or imperial. If you would like to receive imperial values you may add the option **imperial=true** in the corresponding gateway definition:
 
 ```
-mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200, imperial=true ] {
+Bridge mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200, imperial=true ] {
      /** define things connected to that bridge here */
   }
 ```
