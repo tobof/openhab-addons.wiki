@@ -36,4 +36,7 @@ Rollershutter kitchenShutter02 "Rollade Küche Tür Ost" (gShutterGroup,gKitchen
 
 // Power
 Number corridorLight01watt "Power [%.1f Watt]" <status> (gCorridor,gPower) { channel="mysensors:power:MySGWKeller:corridorLight01watt:watt" }
+
+// Last Update
+DateTime   lastUpdate01	"Last Update" { channel="mysensors:baro:gateway:baro01:lastupdate" }
 ```
