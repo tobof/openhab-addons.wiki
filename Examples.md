@@ -16,6 +16,9 @@ cover kitchenShutter02 [ nodeId="0", childId="0" ]
 
 // Power
 power corridorLight01watt [ nodeId="0", childId="7" ]
+
+// Text
+text v_text_test [ nodeId="123", childId="123" ]
 ```
 
 Definition in **.items**:
@@ -39,4 +42,13 @@ Number corridorLight01watt "Power [%.1f Watt]" <status> (gCorridor,gPower) { cha
 
 // Last Update
 DateTime   lastUpdate01	"Last Update" { channel="mysensors:baro:gateway:baro01:lastupdate" }
+
+// Text
+String v_text_test "v text test" { channel="mysensors:text:gateway:v_text_test:text" }
+```
+
+Definition in **.sitemap**:
+```
+Switch item=v_text_test mappings=["text to send"="SEND"] // Send something to the MySensors network
+Text   item=v_text_test // Read the current status/content
 ```
