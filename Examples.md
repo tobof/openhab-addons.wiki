@@ -19,6 +19,10 @@ power corridorLight01watt [ nodeId="0", childId="7" ]
 
 // Text
 text v_text_test [ nodeId="123", childId="123" ]
+
+// IR Send & Receive
+irSend          ir_test_send        [ nodeId="111", childId="112" ]
+irReceive       ir_test_receive     [ nodeId="111", childId="111" ]
 ```
 
 Definition in **.items**:
@@ -45,10 +49,22 @@ DateTime   lastUpdate01	"Last Update" { channel="mysensors:baro:gateway:baro01:l
 
 // Text
 String v_text_test "v text test" { channel="mysensors:text:gateway:v_text_test:text" }
+
+// IR Send & Receive
+String ir_test_send "ir test send"          { channel="mysensors:irSend:gateway:ir_test_send:irSend" }
+String ir_test_receive "ir test receive"    { channel="mysensors:irReceive:gateway:ir_test_receive:irReceive" }
 ```
 
 Definition in **.sitemap**:
 ```
+// Text
 Switch item=v_text_test mappings=["text to send"="SEND"] // Send something to the MySensors network
 Text   item=v_text_test // Read the current status/content
+
+// IR Send & Receive
+// both channels work in both directions in OH2!!
+Switch item=ir_test_send mappings=["ir test send"="SEND"]
+Text   item=ir_test_send
+Switch item=ir_test_receive mappings=["ir test receive"="SEND"]
+Text   item=ir_test_receive
 ```
