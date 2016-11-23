@@ -12,7 +12,7 @@ The binding currently supports the MySensors SerialGateway and the EthernetGatew
 
 You're able to configure the gateway via the PaperUI (Configuration->Things) or with an entry in a things file.
 
-**If OH2 is not running with root privileges (as it is advised to do so) for example if you installed via apt please ensure that you are allowed to access the serial port. **
+**If OH2 is not running with root privileges for example if you installed via apt please ensure that you are allowed to access the serial port. **
 
 `sudo usermod -a -G dialout openhab`
 
