@@ -3,7 +3,7 @@
 * Download the Online or Offline Version of OpenHAB 2.0 from: <http://www.openhab.org/getting-started/downloads.html> or install via apt-get as stated here: http://docs.openhab.org/installation/index.html
 * **PLEASE ENSURE TO USE SNAPSHOT RELEASE AS OF RECENT CHANGES IN OpenHAB2 AS OF 30.12.2016**
 * Create a directory and unzip the files into this directory
-* Download the MySensors binding from <https://github.com/tobof/openhab2-addons/blob/MySensors/addons/binding/org.openhab.binding.mysensors/target/org.openhab.binding.mysensors-2.0.0-SNAPSHOT.jar> **Klick on RAW**
+* Download the MySensors binding from [>> BINDING DOWNLOAD <<](http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.0.0-SNAPSHOT.jar)
 * Place the binding in the _addons_ directory
 * Start OH2 with _start.sh_ or _start.bat_
 * In the console enter _feature:install openhab-transport-serial_
