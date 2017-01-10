@@ -1,17 +1,22 @@
 # Installation Instructions
 
-* Download the Online or Offline Version of OpenHAB 2.0 from: <http://www.openhab.org/getting-started/downloads.html> or install via apt-get as stated here: http://docs.openhab.org/installation/index.html
-* **PLEASE ENSURE TO USE SNAPSHOT RELEASE AS OF RECENT CHANGES IN OpenHAB2 AS OF 30.12.2016**
-* Create a directory and unzip the files into this directory
-* Download the MySensors binding from [>> BINDING DOWNLOAD <<](http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.0.0-SNAPSHOT.jar)
-* Place the binding in the _addons_ directory
-* Start OH2 with _start.sh_ or _start.bat_
-* In the console enter _feature:install openhab-transport-serial_
-* In the console enter _logout_ to stop OH2
-* Fire up OH2 again with _start.sh_ or _start.bat_
-* Optional: Enter _log:set DEBUG org.openhab.binding.mysensors_ and _log:tail_ to receive debug messages
-* Visit the PaperUI to check for a correct initialization of the MySensors binding: <http://localhost:8080/ui/index.html#/configuration/bindings>
-* Optional: Visit <http://localhost:8080> to get an overview of the installed interfaces/uis
+1.) Download the Online or Offline Version of OpenHAB 2.0 from: <http://www.openhab.org/getting-started/downloads.html> or install via apt-get as stated here: http://docs.openhab.org/installation/index.html
+
+**PLEASE ENSURE TO USE SNAPSHOT RELEASE AS OF RECENT CHANGES IN OpenHAB2 AS OF 30.12.2016**
+ 
+2.) Start OH2 with _start.sh_ or _start.bat_ or _service openhab2 start_ if it is not running already.
+
+3.) If you started OH2 with the last command in 2.) you need to connect to the karaf console with: _ssh -p 8101 openhab@localhost_. The password is _habopen_.
+
+4.) In the console enter _feature:install openhab-transport-serial_
+
+5.) Download the MySensors binding from [>> BINDING DOWNLOAD <<](http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.0.0-SNAPSHOT.jar)
+
+6.) Place the binding in the _addons_ directory. If you installed via apt it is: _/usr/share/openhab2/addons/_
+
+7.) Optional: Enter _log:set DEBUG org.openhab.binding.mysensors_ and _log:tail_ to receive debug messages
+
+8.) Enter _bundle:list_ in the karaf console to see all installed bundles. You should find "MySensors Binding" and "nrjavaserial" Active.
 
 If the MySensors binding is listed you're ready to go!
 
