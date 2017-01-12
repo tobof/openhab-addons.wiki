@@ -161,7 +161,7 @@ If smart sleep is enabled in the binding and a message is send by an item (butto
 
 Configuration in *.things:
 ```
-light           workLight01                         [ nodeId="104", childId="2", smartSleep=true ]
+light workLight01 [ nodeId="104", childId="2", smartSleep=true ]
 ```
 
 The log output should look like:
