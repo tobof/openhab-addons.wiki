@@ -173,3 +173,14 @@ The log output should look like:
 20:37:15.089 [DEBUG] [col.serial.MySensorsSerialConnection] - Message for nodeId: 104 in queue needs to be send immediately!
 20:37:15.089 [DEBUG] [rs.internal.protocol.MySensorsWriter] - Sending to MySensors: 104;2;1;0;2;0
 ```
+
+## Network Sanity Check
+
+The sanity check tries to ensure if the connection to the MySensors bridge is still alive. It sends an I_VERSION message to the gateway and expects an answer. If no answer from the MySensors gateway is received the binding will try to reconnect to the gateway to establish a connection. The default is **enableNetworkSanCheck=false**, the sanity check is disabled. 
+
+To enable the sanity check insert:
+```
+Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/6", sendDelay=200, enableNetworkSanCheck=true ] {
+...    
+}
+```
