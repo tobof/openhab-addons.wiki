@@ -176,7 +176,7 @@ The log output should look like:
 
 ## Network Sanity Check
 
-The sanity check tries to ensure if the connection to the MySensors bridge is still alive. It sends an I_VERSION message to the gateway and expects an answer. If no answer from the MySensors gateway is received the binding will try to reconnect to the gateway to establish a connection. The default is **enableNetworkSanCheck=false**, the sanity check is disabled. 
+The sanity check tries to ensure if the connection to the MySensors bridge is still alive. It sends an I_VERSION message to the gateway and expects an answer. If no answer from the MySensors gateway is received the binding will try to reconnect to the gateway to establish a connection. The default is **networkSanCheckEnabled**, the sanity check is disabled. 
 
 To enable the sanity check insert:
 ```
