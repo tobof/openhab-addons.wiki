@@ -55,14 +55,14 @@ A reason could be if you see a message like this:
 
 In this case the hardware OH2 is running on takes a bit too long to startup (due to the lack of CPU power).
 
-To skip the startup check add an option **skipStartupCheck=true** to the gateway/thing:
+To skip the startup check add an option **startupCheckEnabled=false** to the gateway/thing:
 ```
-Bridge mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200, skipStartupCheck=true ] {
+Bridge mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendDelay=200, startupCheckEnabled=false ] {
      /** define things connected to that bridge here */
   }
 ```
 
-The default is **skipStartupCheck=false**!
+The default is **startupCheckEnabled=true**!
 
 
 ### Use Imperial instead of Metric
@@ -85,10 +85,10 @@ conf/things/demo.things:
 
 ```
   Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/2", sendDelay=200 ] {
-	humidity 		hum01 	[ nodeId="172", childId="0" ]
-	temperature		temp01 	[ nodeId="172", childId="1" ]
-        light			light01 [ nodeId="105", childId="0", requestAck=true ]
-        light			light02 [ nodeId="105", childId="1", requestAck=true ]
+	humidity 		hum01 	[ nodeId=172, childId=0 ]
+	temperature		temp01 	[ nodeId=172, childId=1 ]
+        light			light01 [ nodeId=105, childId=0, requestAck=true ]
+        light			light02 [ nodeId=105, childId=1, requestAck=true ]
   }
 ```
   
@@ -146,7 +146,7 @@ If you would like to receive an ACK for a command sent to an actuator add the re
 
 ```
 Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/6", sendDelay=200 ] {
-    light           light01     [ nodeId="172", childId="2", requestAck=true ]
+    light           light01     [ nodeId=172, childId=2, requestAck=true ]
   }
 ```
 
@@ -161,7 +161,7 @@ If smart sleep is enabled in the binding and a message is send by an item (butto
 
 Configuration in *.things:
 ```
-light workLight01 [ nodeId="104", childId="2", smartSleep=true ]
+light workLight01 [ nodeId=104, childId=2, smartSleep=true ]
 ```
 
 The log output should look like:
@@ -180,7 +180,7 @@ The sanity check tries to ensure if the connection to the MySensors bridge is st
 
 To enable the sanity check insert:
 ```
-Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/6", sendDelay=200, enableNetworkSanCheck=true ] {
+Bridge mysensors:bridge-ser:gateway [ serialPort="/dev/pts/6", sendDelay=200, networkSanCheckEnabled=true ] {
 ...    
 }
 ```
