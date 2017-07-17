@@ -1,28 +1,28 @@
 Definition in **.things**:
 ```
 // SensebenderMicro
-humidity bathHum01 [ nodeId="101", childId="0" ]
-temperature bathTemp01 [ nodeId="101", childId="1" ]
-humidity bathBat01 [ nodeId="101", childId="255" ]
+humidity bathHum01 [ nodeId=101, childId=0 ]
+temperature bathTemp01 [ nodeId=101, childId=1 ]
+humidity bathBat01 [ nodeId=101, childId=255 ]
 
 // Light / Relay
-light childLight01 [ nodeId="107", childId="0" ]
+light childLight01 [ nodeId=107, childId=0 ]
 
 // Motion
-motion gardenMotion01 [ nodeId="110", childId="3" ]
+motion gardenMotion01 [ nodeId=110, childId=3 ]
 
 // RollerShutter / Cover
-cover kitchenShutter02 [ nodeId="0", childId="0" ]
+cover kitchenShutter02 [ nodeId=0, childId=0 ]
 
 // Power
-power corridorLight01watt [ nodeId="0", childId="7" ]
+power corridorLight01watt [ nodeId=0, childId=7 ]
 
 // Text
-text v_text_test [ nodeId="123", childId="123" ]
+text v_text_test [ nodeId=123, childId=123 ]
 
 // IR Send & Receive
-irSend          ir_test_send        [ nodeId="111", childId="112" ]
-irReceive       ir_test_receive     [ nodeId="111", childId="111" ]
+irSend          ir_test_send        [ nodeId=111, childId=112 ]
+irReceive       ir_test_receive     [ nodeId=111, childId=111 ]
 ```
 
 Definition in **.items**:
