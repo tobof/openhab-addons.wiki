@@ -6,7 +6,7 @@ This special thing has a fixed node Id of 999 and child Id of 999 which are not 
 
 Create a thing in *.things:
 ```
-mySensorsMessage mySMsg01   [ nodeId="999", childId="999" ]
+mySensorsMessage mySMsg01   [ nodeId=999, childId=999 ]
 ```
 
 Create an item in *.items:
