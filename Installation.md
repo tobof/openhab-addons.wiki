@@ -1,16 +1,14 @@
 # Installation Instructions
 
-1.) Download the Online or Offline Version of OpenHAB 2.0 from: <http://www.openhab.org/getting-started/downloads.html> or install via apt-get as stated here: http://docs.openhab.org/installation/index.html
-
-**PLEASE ENSURE TO USE SNAPSHOT RELEASE AS OF RECENT CHANGES IN OpenHAB2 AS OF 30.12.2016**
+1.) Download the Online or Offline Version of OpenHAB 2.2 from: <http://www.openhab.org/getting-started/downloads.html> or install via apt-get as stated here: http://docs.openhab.org/installation/index.html
  
 2.) Start OH2 with _start.sh_ or _start.bat_ or _service openhab2 start_ if it is not running already.
 
 3.) If you started OH2 with the last command in 2.) you need to connect to the karaf console with: _ssh -p 8101 openhab@localhost_. The password is _habopen_.
 
-4.) In the console enter _feature:install openhab-transport-serial_
+4.) In the console enter _feature:install openhab-transport-serial_ and _feature:install esh-io-transport-mqtt_
 
-5.) Download the MySensors binding from [>> BINDING DOWNLOAD <<](http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.2.0-SNAPSHOT.jar)
+5.) Download the MySensors binding from [>> BINDING DOWNLOAD <<](http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.3.0-SNAPSHOT.jar)
 
 6.) Place the binding in the _addons_ directory. If you installed via apt it is: _/usr/share/openhab2/addons/_
 
