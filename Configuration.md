@@ -43,7 +43,17 @@ Bridge mysensors:bridge-eth:gateway [ ipAddress="127.0.0.1", tcpPort=5003, sendD
   }
 ```
 
-MQTT Gateway
+MQTT Gateway:
+
+The MQTT implementation is based on "org.eclipse.smarthome.mqtt" which will soon replace the current MQTT implementation in OpenHAB. The configuration file is: *org.eclipse.smarthome.mqtt.cfg*. The broker needs to be configured in this file:
+
+```
+mosquitto.url=tcp://192.168.2.3:1883
+mosquitto.user=user
+mosquitto.pwd=secret
+mosquitto.retain=false
+```
+Both files: *mqtt.cfg* AND *org.eclipse.smarthome.mqtt.cfg* may be used together: mqtt.cfg for the version 1.0 MQTT binding and eventbus and org.eclipse.smarthome.mqtt.cfg for the MySensors binding and future bindings.
 
 ```
 Bridge mysensors:bridge-mqtt:gateway [ brokerName="mosquitto", topicPublish="mygateway1-in", topicSubscribe="mygateway1-out", startupCheckEnabled=false ] {
