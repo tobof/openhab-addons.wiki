@@ -34,7 +34,7 @@ rule "Send a message to the MySensorsMessage"
     when
         Item light01 received command
     then
-        sendCommand(mySMsg01, "1;2;3;4;5;ipsumlorum");
+        sendCommand(mySMsg01, "1;2;0;0;24;ipsumlorum");
 end
 ```
 
