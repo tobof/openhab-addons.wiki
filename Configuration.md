@@ -148,7 +148,7 @@ In the channel configuration:
   hum: channel (there is at least one channel per thing)
 ```
 
-If you want to know which things are supported and which channels they could listen to, have a look at: <https://github.com/tobof/openhab2-addons/blob/MySensors/addons/binding/org.openhab.binding.mysensors/ESH-INF/thing/thing-types.xml>
+If you want to know which things are supported and which channels they could listen to, have a look at: <https://github.com/tobof/openhab2-addons/blob/MySensors_Binding/addons/binding/org.openhab.binding.mysensors/ESH-INF/thing/channel-types.xml>
 
 ## Configuring a sitemap
   
