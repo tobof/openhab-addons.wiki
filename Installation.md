@@ -8,7 +8,7 @@
 
 4.) In the console enter `feature:install openhab-transport-serial` and `feature:install esh-io-transport-mqtt`.
 
-5.) Download the MySensors binding from [>> BINDING DOWNLOAD <<](http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.3.0-SNAPSHOT.jar)
+5.) Download the MySensors binding from [>> BINDING DOWNLOAD <<](http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.4.0-SNAPSHOT.jar)
 
 6.) Place the binding in the _addons_ directory. If you installed via apt it is: _/usr/share/openhab2/addons/_
 
