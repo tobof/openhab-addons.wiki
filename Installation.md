@@ -6,7 +6,7 @@
 
 3.) If you started OH2 with the last command in _2.)_ you need to connect to the Karaf console with `ssh -p 8101 openhab@localhost`. The password is `habopen`.
 
-4.) In the console enter `feature:install openhab-transport-serial` and `feature:install esh-io-transport-mqtt`.
+4.) In the console enter `feature:install openhab-transport-serial` and `feature:install openhab-core-io-transport-mqtt.
 
 5.) Download the MySensors binding from [>> BINDING DOWNLOAD <<](http://www.oberfoell.com/openhab2/org.openhab.binding.mysensors-2.4.0-SNAPSHOT.jar)
 
